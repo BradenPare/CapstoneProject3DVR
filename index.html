@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Current 3D-Print</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top blue bar -->
+  <header>
+    <div>
+      <button class="btn" id="importBtn">Import Data</button>
+      <input type="file" id="fileInput" hidden>
+      <span id="fileName"></span>
+    </div>
+
+    <h1>Current 3D-Print</h1>
+
+    <div class="dropdown">
+      <button class="btn" id="viewBtn" aria-expanded="false">Camera View ▾</button>
+      <div class="menu" id="viewMenu" hidden>
+        <button data-view="normal" class="active">Normal</button>
+        <button data-view="thermal">Thermal</button>
+        <button data-view="deviations">Deviations</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Middle area: the live stream will go here later -->
+  <main id="viewer" class="normal" tabindex="0">
+    <p id="viewLabel">View: Normal</p>
+
+    <div class="scene">
+      <div id="model">
+        <div class="face front"></div>
+        <div class="face back"></div>
+        <div class="face right"></div>
+        <div class="face left"></div>
+        <div class="face top"></div>
+        <div class="face bottom"></div>
+      </div>
+    </div>
+
+    <p class="hint">Drag left or right (or use the arrow keys) to turn the model</p>
+  </main>
+
+  <!-- Bottom blue bar -->
+  <footer></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
